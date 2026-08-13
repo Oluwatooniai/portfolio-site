@@ -1,9 +1,14 @@
+import headshot from '../assets/headshot.jpg'
+
 export default function Hero({ founder, projects }) {
   return (
     <header className="hero">
       <div className="hero-inner">
         <div className="hero-main">
-          <p className="hero-eyebrow">{founder.role}</p>
+          <div className="hero-byline">
+            <img src={headshot} alt={founder.name} className="hero-photo" />
+            <p className="hero-eyebrow">{founder.role}</p>
+          </div>
           <h1 className="hero-name">{founder.name}</h1>
           <p className="hero-tagline">{founder.tagline}</p>
           <p className="hero-bio">{founder.bio}</p>

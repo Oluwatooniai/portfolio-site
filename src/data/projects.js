@@ -1,8 +1,8 @@
 export const founder = {
   name: 'Oluwatoni Odelola',
-  role: 'Medical student, College of Medicine, University of Lagos',
-  bio: 'Based in Lagos, Nigeria. Oluwatoni is studying Medicine and Surgery at the College of Medicine, University of Lagos, and holds a First-Class degree in Microbiology from the same university. He also founded PEMI, an initiative on preventive and emergency healthcare in Nigeria, and has five years of experience as an academic writer.',
-  tagline: 'I build AI powered products for students across Africa: study tools, safety tools, and a tutoring marketplace, built alongside a full medical degree.',
+  role: 'Founder, Shammah Integrated Services',
+  bio: 'Based in Lagos, Nigeria. Oluwatoni is the founder of Shammah Integrated Services, holds a First-Class degree in Microbiology, and has five years of experience as an academic writer. He also founded PEMI, an initiative on preventive and emergency healthcare in Nigeria.',
+  tagline: 'I build AI powered products for students across Africa: study tools, safety tools, and a tutoring marketplace, through Shammah Integrated Services.',
 }
 
 export const projects = [
