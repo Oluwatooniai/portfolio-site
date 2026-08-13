@@ -1,0 +1,245 @@
+:root {
+  --color-bg: #faf9f6;
+  --color-bg-alt: #f2f0ea;
+  --color-ink: #16181b;
+  --color-ink-soft: #4b4f56;
+  --color-ink-faint: #8a8d93;
+  --color-accent: #0e4d43;
+  --color-accent-soft: #d9e4dd;
+  --color-line: #dedad2;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --max-width: 880px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero */
+
+.hero {
+  padding: 6rem 1.5rem 5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 1.25rem;
+}
+
+.hero-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 6vw, 4.25rem);
+  line-height: 1.05;
+  margin: 0 0 1.5rem;
+  color: var(--color-ink);
+}
+
+.hero-tagline {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.5;
+  max-width: 42rem;
+  margin: 0 0 1.25rem;
+  color: var(--color-ink);
+}
+
+.hero-bio {
+  font-size: 1rem;
+  color: var(--color-ink-soft);
+  max-width: 38rem;
+  margin: 0 0 2.5rem;
+}
+
+.hero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.hero-nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-ink-soft);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-nav-link:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Project sections */
+
+.project {
+  padding: 5rem 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+  scroll-margin-top: 2rem;
+}
+
+.project:nth-of-type(even) {
+  background: var(--color-bg-alt);
+}
+
+.project:last-of-type {
+  border-bottom: none;
+}
+
+.project-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.project-category {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-faint);
+  margin: 0 0 0.75rem;
+}
+
+.project-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin: 0 0 1rem;
+}
+
+.project-pitch {
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  font-weight: 500;
+  color: var(--color-ink);
+  max-width: 40rem;
+  margin: 0 0 1.25rem;
+}
+
+.project-summary {
+  font-size: 1rem;
+  color: var(--color-ink-soft);
+  max-width: 42rem;
+  margin: 0 0 2.75rem;
+  line-height: 1.65;
+}
+
+.project-screens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.75rem;
+}
+
+.screen-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  aspect-ratio: 9 / 16;
+  border: 1px dashed var(--color-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 1rem;
+  text-align: center;
+}
+
+.screen-placeholder-frame {
+  color: var(--color-ink-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen-placeholder-label {
+  font-size: 0.8rem;
+  color: var(--color-ink-soft);
+  line-height: 1.35;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.project-link:hover {
+  background: #0a3a32;
+  transform: translateY(-1px);
+}
+
+.project-link-arrow {
+  transition: transform 0.15s ease;
+}
+
+.project-link:hover .project-link-arrow {
+  transform: translateX(3px);
+}
+
+/* Footer */
+
+.footer {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--color-ink-faint);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 4rem 1.25rem 3rem;
+  }
+
+  .project {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .project-screens {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
