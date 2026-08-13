@@ -8,8 +8,8 @@ function App() {
     <div className="page">
       <Hero founder={founder} projects={projects} />
       <main>
-        {projects.map((project) => (
-          <ProjectSection key={project.id} project={project} />
+        {projects.map((project, i) => (
+          <ProjectSection key={project.id} project={project} index={i} />
         ))}
       </main>
       <Footer founder={founder} />

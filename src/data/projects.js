@@ -9,6 +9,7 @@ export const projects = [
   {
     id: 'medlyt',
     name: 'Medlyt',
+    accent: '#0e6b5c',
     category: 'AI study companion for medical students',
     pitch: 'Turns your medical school notes into summaries, flashcards, and exam style questions.',
     summary:
@@ -27,6 +28,7 @@ export const projects = [
   {
     id: 'cent',
     name: 'CENT',
+    accent: '#b7791f',
     category: 'Platform connecting students, parents, and tutors across Nigeria',
     pitch: 'One platform for tutor discovery, booking, escrow payment, and messaging in Nigeria.',
     summary:
@@ -43,6 +45,7 @@ export const projects = [
   {
     id: 'p91',
     name: 'P91',
+    accent: '#b23b3b',
     category: 'Personal safety app with SOS alerts and live location sharing',
     pitch: 'One tap SOS with live location sharing, journey tracking, and real time hospital finder.',
     summary:
@@ -53,6 +56,7 @@ export const projects = [
   {
     id: 'truescholar',
     name: 'TrueScholar',
+    accent: '#42388f',
     category: 'Academic writing platform with a Socratic AI coach',
     pitch: 'A Socratic AI coach that helps students think through their argument, not write it for them.',
     summary:
