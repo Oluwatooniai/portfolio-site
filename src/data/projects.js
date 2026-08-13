@@ -1,7 +1,7 @@
 export const founder = {
   name: 'Oluwatoni Odelola',
   role: 'Digital product entrepreneur, Shammah Integrated Services',
-  bio: 'Based in Lagos, Nigeria. Oluwatoni is the founder of Shammah Integrated Services, holds a First-Class degree in Microbiology, and has five years of experience as an academic writer. He also founded PEMI, an initiative on preventive and emergency healthcare in Nigeria.',
+  bio: 'Based in Lagos, Nigeria. Oluwatoni is the founder of Shammah Integrated Services, holds a First-Class degree in Microbiology, and has over five years of experience as a digital product entrepreneur. He also founded PEMI, an initiative on preventive and emergency healthcare in Nigeria.',
   tagline: 'I build AI powered products for students across Africa: study tools, safety tools, and a tutoring marketplace, through Shammah Integrated Services.',
 }
 
