@@ -1,5 +1,25 @@
 import ScreenPlaceholder from './ScreenPlaceholder'
 
+const screenshotModules = import.meta.glob('../assets/screenshots/*/*.png', {
+  eager: true,
+  import: 'default',
+})
+
+function slugify(label) {
+  return label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+}
+
+function findImage(projectId, label) {
+  const slug = slugify(label)
+  const match = Object.entries(screenshotModules).find(([path]) =>
+    path.endsWith(`/screenshots/${projectId}/${slug}.png`)
+  )
+  return match ? match[1] : null
+}
+
 export default function ProjectSection({ project, index }) {
   return (
     <section
@@ -19,7 +39,11 @@ export default function ProjectSection({ project, index }) {
 
         <div className="project-screens">
           {project.screens.map((screen) => (
-            <ScreenPlaceholder key={screen} label={screen} />
+            <ScreenPlaceholder
+              key={screen}
+              label={screen}
+              image={findImage(project.id, screen)}
+            />
           ))}
         </div>
 

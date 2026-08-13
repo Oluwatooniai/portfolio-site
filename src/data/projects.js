@@ -63,6 +63,7 @@ export const projects = [
       'Most AI writing tools just write the essay for the student, which defeats the point of the assignment and gets flagged for originality anyway. TrueScholar instead coaches students through the actual thinking: a Socratic AI that asks questions instead of giving answers, a visual argument map to structure the case being built, an originality checker that flags patterns for human review rather than passing judgment, and citation tools, so the ideas that end up on the page stay the student\'s own.',
     liveLink: 'https://truescholar-web.vercel.app',
     screens: [
+      'Public landing page',
       'Dashboard',
       'Project overview screen',
       'Full project tool sidebar',

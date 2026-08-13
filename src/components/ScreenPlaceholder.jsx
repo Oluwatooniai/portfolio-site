@@ -1,4 +1,20 @@
-export default function ScreenPlaceholder({ label }) {
+export default function ScreenPlaceholder({ label, image }) {
+  if (image) {
+    return (
+      <div className="screen-placeholder has-image">
+        <div className="screen-placeholder-chrome" aria-hidden="true">
+          <span className="screen-placeholder-dot" />
+          <span className="screen-placeholder-dot" />
+          <span className="screen-placeholder-dot" />
+        </div>
+        <div className="screen-placeholder-imgwrap">
+          <img src={image} alt={label} loading="lazy" />
+        </div>
+        <span className="screen-placeholder-caption">{label}</span>
+      </div>
+    )
+  }
+
   return (
     <div className="screen-placeholder">
       <div className="screen-placeholder-chrome" aria-hidden="true">
