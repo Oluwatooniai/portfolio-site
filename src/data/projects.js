@@ -1,7 +1,7 @@
 export const founder = {
-  name: 'Oluwatoni',
-  role: 'Medical student, University of Lagos',
-  bio: 'Oluwatoni is a medical student at the University of Lagos, building AI and platform tools for African students alongside clinical training.',
+  name: 'Oluwatoni Odelola',
+  role: 'Medical student, College of Medicine, University of Lagos',
+  bio: 'Based in Lagos, Nigeria. Oluwatoni is studying Medicine and Surgery at the College of Medicine, University of Lagos, and holds a First-Class degree in Microbiology from the same university. He also founded PEMI, an initiative on preventive and emergency healthcare in Nigeria, and has five years of experience as an academic writer.',
   tagline: 'I build AI powered products for students across Africa: study tools, safety tools, and a tutoring marketplace, built alongside a full medical degree.',
 }
 
