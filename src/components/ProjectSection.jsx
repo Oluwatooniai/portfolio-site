@@ -1,4 +1,14 @@
+import { useEffect, useRef } from 'react'
 import ScreenPlaceholder from './ScreenPlaceholder'
+import Reveal from './Reveal'
+import { PulseMark, NetworkMark, ShieldMark, QuillMark } from './icons'
+
+const ICONS = {
+  medlyt: PulseMark,
+  cent: NetworkMark,
+  p91: ShieldMark,
+  truescholar: QuillMark,
+}
 
 const screenshotModules = import.meta.glob('../assets/screenshots/*/*.png', {
   eager: true,
@@ -21,6 +31,29 @@ function findImage(projectId, label) {
 }
 
 export default function ProjectSection({ project, index }) {
+  const indexRef = useRef(null)
+
+  useEffect(() => {
+    let raf
+    const onScroll = () => {
+      raf = requestAnimationFrame(() => {
+        const el = indexRef.current
+        if (!el) return
+        const rect = el.parentElement.getBoundingClientRect()
+        const center = rect.top + rect.height / 2 - window.innerHeight / 2
+        el.style.transform = `translateY(${center * -0.06}px)`
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  const Icon = ICONS[project.id]
+
   return (
     <section
       id={project.id}
@@ -28,34 +61,43 @@ export default function ProjectSection({ project, index }) {
       style={{ '--accent': project.accent }}
     >
       <div className="project-inner">
-        <span className="project-index" aria-hidden="true">
+        <span className="project-index" ref={indexRef} aria-hidden="true">
           {String(index + 1).padStart(2, '0')}
         </span>
 
-        <p className="project-category">{project.category}</p>
-        <h2 className="project-name">{project.name}</h2>
-        <p className="project-pitch">{project.pitch}</p>
-        <p className="project-summary">{project.summary}</p>
+        <Reveal className="project-category" as="p">
+          {Icon && <Icon className="project-category-icon" />}
+          {project.category}
+        </Reveal>
+        <Reveal className="project-name" as="h2" delay={40}>
+          {project.name}
+        </Reveal>
+        <Reveal className="project-pitch" as="p" delay={80}>
+          {project.pitch}
+        </Reveal>
+        <Reveal className="project-summary" as="p" delay={120}>
+          {project.summary}
+        </Reveal>
 
         <div className="project-screens">
-          {project.screens.map((screen) => (
-            <ScreenPlaceholder
-              key={screen}
-              label={screen}
-              image={findImage(project.id, screen)}
-            />
+          {project.screens.map((screen, i) => (
+            <Reveal key={screen} delay={140 + i * 60}>
+              <ScreenPlaceholder label={screen} image={findImage(project.id, screen)} />
+            </Reveal>
           ))}
         </div>
 
-        <a
-          className="project-link"
-          href={project.liveLink}
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          Visit {project.name}
-          <span aria-hidden="true" className="project-link-arrow">→</span>
-        </a>
+        <Reveal delay={160 + project.screens.length * 60}>
+          <a
+            className="project-link"
+            href={project.liveLink}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            Visit {project.name}
+            <span aria-hidden="true" className="project-link-arrow">→</span>
+          </a>
+        </Reveal>
       </div>
     </section>
   )
